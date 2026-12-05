@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: employee-api-ingress
+  namespace: default
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: employee.local
+      http:
+        paths:
+          - path: /docs
+            pathType: Exact
+            backend:
+              service:
+                name: employee-api-service
+                port:
+                  number: 8000
+
+          - path: /openapi.json
+            pathType: Exact
+            backend:
+              service:
+                name: employee-api-service
+                port:
+                  number: 8000
